@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heena ka Calculator</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0f0f0; }
+.box { background: white; width: 280px; margin: 50px auto; padding: 20px; border-radius: 15px; }
+input { width: 90%; padding: 15px; font-size: 20px; text-align: right; margin-bottom: 10px; }
+button { width: 60px; height: 50px; font-size: 18px; margin: 5px; border: none; background: #ff8fab; border-radius: 10px; cursor: pointer; }
+button:hover { background: #ffb3c6; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Heena Calculator</h2>
+<input type="text" id="result" placeholder="0">
+<br>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('+')">+</button>
+<br>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('-')">-</button>
+<br>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('*')">x</button>
+<br>
+<button onclick="clearAll()">C</button>
+<button onclick="add('0')">0</button>
+<button onclick="calculate()">=</button>
+<button onclick="add('/')">/</button>
+</div>
+<script>
+function add(value) {
+  document.getElementById('result').value += value;
+}
+function clearAll() {
+  document.getElementById('result').value = '';
+}
+function calculate() {
+  let x = document.getElementById('result').value;
+  document.getElementById('result').value = eval(x);
+}
+</script>
+</body>
+</html>
